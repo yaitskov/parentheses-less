@@ -1,0 +1,82 @@
+cabal-version: 3.0
+name:          dollar1
+version:       0.0.2
+
+synopsis:      dollar operator with higher priority
+description:
+    == Motivation
+    #motivation#
+    
+    Built-in
+    <https://hackage-content.haskell.org/package/base-4.22.0.0/docs/Prelude.html#v:-36- $>
+    (dollar operator) in Haskell has the lowest priotity possible - 0 and
+    this requires using parentheses in situations like follows:
+    
+    > go = (==)
+    > infixr 0 go
+    >
+    > tests =
+    >   [ id $ 1 + 2  `go` 3
+    >   , runReader $$ ask $ 1 + 2 `cmp` 3
+    >   , runReader $$ (+4) <$> ask $ 1 + 2 `cmp` 7
+    >   , s3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 10
+    >   , s4 $$$$ 11 `mod` 3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 12
+    >   ]
+    
+    == Development environment
+    #development-environment#
+    
+    HLS should be available inside the default dev shell.
+    
+    > $ nix develop
+    > $ cabal build
+    > $ cabal test
+homepage:      http://github.com/yaitskov/dollar1
+license:       BSD-3-Clause
+license-file:  LICENSE
+author:        Daniil Iaitskov
+maintainer:    dyaitskov@gmail.com
+copyright:     Daniil Iaitkov 2026
+category:      System
+build-type:    Simple
+bug-reports:   https://github.com/yaitskov/dollar1/issues
+extra-source-files:
+  test/style.css
+extra-doc-files:
+  changelog.md
+tested-with:
+  GHC == 9.12.2
+
+source-repository head
+  type:
+    git
+  location:
+    https://github.com/yaitskov/dollar1.git
+
+common base
+  default-language: GHC2024
+  ghc-options: -Wall
+  default-extensions:
+    DefaultSignatures
+    NoImplicitPrelude
+    OverloadedStrings
+  build-depends:
+    , base >=4.7 && < 5
+
+library
+  import: base
+  hs-source-dirs: src
+  exposed-modules:
+    Dollar1
+  build-depends:
+
+test-suite test
+  import: base
+  type: exitcode-stdio-1.0
+  main-is: Driver.hs
+  hs-source-dirs:
+    test
+  ghc-options: -Wall -Wno-missing-signatures -rtsopts -threaded -main-is Driver
+  build-depends:
+    , dollar1
+    , mtl
