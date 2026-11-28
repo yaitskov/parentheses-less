@@ -28,14 +28,36 @@ runTests t
   where
     got = catMaybes . fmap sequenceA $ zip [0..] t
 
+go :: (Show a, Eq a) => a -> a -> Maybe Case
+go = cmp
+infixl 1 `go`
+
 tests :: [Maybe Case]
 tests =
-  [ id $ 3 + 2 `cmp` id 5
+  [ pure $ 3 + 2 `cmp` Just 5 -- dollar1
   , runReader $$ pure 3 $ 0 `cmp` 3
   , runReader $$ ask $ 1 + 2 `cmp` 3
   , runReader $$ (+4) <$> ask $ 1 + 2 `cmp` 7
   , s3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 10
   , s4 $$$$ 11 `mod` 3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 12
+  -- dollar left
+  , pure % 3 + 2 `go` Just 5
+  , runReader % pure 3 % 0 `go` 3
+  , runReader % ask % 1 + 2 `go` 3
+  , runReader % (+4) <$> ask % 1 + 2 `go` 7
+  , s3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 10
+  , s3 % 8 `div` 3 + 1 % 2 * 2 % 2 + 2 `go` 11
+  , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12
+  -- parentheses
+  , pure (3 + 2) `go` Just 5
+  , runReader (pure 3) 0 `go` 3
+  , runReader ask (1 + 2) `go` 3
+  , runReader ((+4) <$> ask) 1 + 2 `go` 7
+  , s3 (8 `div` 3) (2 * 2) (2 + 2) `go` 10
+  , s4 (11 `mod` 3) (8 `div` 3) (2 * 2) (2 + 2) `go` 12
+  -- amp doesn't fit
+  -- , 3 & 2 & (+) `go` 5
+  -- , 2 + 2 & 2 * 2 & 8 `div` 3 & s3 `go` 10
   ]
   where
     s3 a b c = a + b + c

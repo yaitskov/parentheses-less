@@ -12,7 +12,7 @@ infixr 1 $
 
 (%) :: (a -> b) -> a -> b
 (%) = (Prelude.$)
-infixr 1 %
+infixl 1 %
 
 ($$) :: (a -> b) -> a -> b
 ($$) = (Prelude.$)
