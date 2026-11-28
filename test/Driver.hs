@@ -7,6 +7,24 @@ import Control.Monad.Reader
 import Dollar1
 import Data.Maybe
 import Data.List (intercalate)
+import Prelude qualified
+import Prelude as X hiding (($))
+
+($) :: (a -> b) -> a -> b
+($) = (Prelude.$)
+infixr 1 $
+
+($$) :: (a -> b) -> a -> b
+($$) = (Prelude.$)
+infixr 2 $$
+
+($$$) :: (a -> b) -> a -> b
+($$$) = (Prelude.$)
+infixr 3 $$$
+
+($$$$) :: (a -> b) -> a -> b
+($$$$) = (Prelude.$)
+infixr 4 $$$$
 
 default (Int)
 

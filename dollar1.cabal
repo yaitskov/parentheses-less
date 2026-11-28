@@ -19,35 +19,11 @@ description:
     >   , s4 (11 `mod` 3) (8 `div` 3) (2 * 2) (2 + 2) == 12
     >   ]
     
-    The first attempt was just to bump the priority a bit for the dollar
-    operator, as there are not much standard operators using priority 1 and
-    therefore such change sould not cause priority collisions.
+    Flipping associativity of the operator from right to left helps with
+    reducing parentheses:
     
-    > import Dollar1 (($))
-    > import Prelude hiding (($))
+    > import Dollar1
     >
-    > go = (==)
-    > infixr 0 cmp
-    >
-    > tests =
-    >   [ pure $ 1 + 2 `cmp` Just 3
-    >   , runReader $$ ask $ 1 + 2 `cmp` 3
-    >   , runReader $$ (+4) <$> ask $ 1 + 2 `cmp` 7
-    >   , s3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 10
-    >   , s4 $$$$ 11 `mod` 3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 12
-    >   ]
-    
-    The approach with the prioritized dollar is working but it doesn’t scale
-    to cases with multiple arguments. Additional operators @$$@ and @$$$@
-    and so forth are required.
-    
-    Changing associativity of the composition operator from right to left
-    collapses the operator explosion.
-    
-    So dollar operator with only flipped associativity helps with reducing
-    parentheses in certain situations:
-    
-    > import Dollar1 ((%))
     > go = (==)
     > infixl 1 go
     >
