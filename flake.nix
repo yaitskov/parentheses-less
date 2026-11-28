@@ -21,7 +21,7 @@
                    builtins.any file.hasExt [ "cabal" "hs" "md" "css" ])
             root;
         };
-        packageName = "dollar1";
+        packageName = "parentheses-less";
         pkgs = nixpkgs.legacyPackages.${system};
         inherit (pkgs.haskell.lib) dontCheck;
         haskellPackages = pkgs.haskell.packages.${ghcName}.extend(final: prev: {

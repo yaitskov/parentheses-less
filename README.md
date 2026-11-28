@@ -21,7 +21,7 @@ Flipping associativity of the operator from right to left
 helps with reducing parentheses:
 
 ```haskell
-import Dollar1
+import ParenthesesLess
 
 go = (==)
 infixl 1 go

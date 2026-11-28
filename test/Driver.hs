@@ -3,7 +3,7 @@ module Driver where
 
 import Control.Exception
 import Control.Monad.Reader
-import Dollar1
+import ParenthesesLess
 import Data.Maybe
 import Data.List (intercalate)
 import Prelude qualified
@@ -51,7 +51,7 @@ infixl 1 `go`
 
 tests :: [Maybe Case]
 tests =
-  [ pure $ 3 + 2 `cmp` Just 5 -- dollar1
+  [ pure $ 3 + 2 `cmp` Just 5 -- built-in dollar
   , runReader $$ pure 3 $ 0 `cmp` 3
   , runReader $$ ask $ 1 + 2 `cmp` 3
   , runReader $$ (+4) <$> ask $ 1 + 2 `cmp` 7

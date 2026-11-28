@@ -1,4 +1,4 @@
-module Dollar1 where
+module ParenthesesLess where
 
 import Prelude (($))
 

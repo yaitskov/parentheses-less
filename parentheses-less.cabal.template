@@ -1,10 +1,10 @@
 cabal-version: 3.0
-name:          dollar1
-version:       0.0.2
+name:          parentheses-less
+version:       0.0.1
 
-synopsis:      dollar operator with higher priority
+synopsis:      left associative dollar operator
 description:
-homepage:      http://github.com/yaitskov/dollar1
+homepage:      http://github.com/yaitskov/parentheses-less
 license:       BSD-3-Clause
 license-file:  LICENSE
 author:        Daniil Iaitskov
@@ -12,7 +12,7 @@ maintainer:    dyaitskov@gmail.com
 copyright:     Daniil Iaitkov 2026
 category:      System
 build-type:    Simple
-bug-reports:   https://github.com/yaitskov/dollar1/issues
+bug-reports:   https://github.com/yaitskov/parentheses-less/issues
 extra-doc-files:
   changelog.md
 tested-with:
@@ -22,7 +22,7 @@ source-repository head
   type:
     git
   location:
-    https://github.com/yaitskov/dollar1.git
+    https://github.com/yaitskov/parentheses-less.git
 
 common base
   default-language: GHC2024
@@ -38,7 +38,7 @@ library
   import: base
   hs-source-dirs: src
   exposed-modules:
-    Dollar1
+    ParenthesesLess
   build-depends:
 
 test-suite test
@@ -49,5 +49,5 @@ test-suite test
     test
   ghc-options: -Wall -Wno-missing-signatures -rtsopts -threaded -main-is Driver
   build-depends:
-    , dollar1
+    , parentheses-less
     , mtl
