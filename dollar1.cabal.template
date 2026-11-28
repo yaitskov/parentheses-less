@@ -13,12 +13,10 @@ copyright:     Daniil Iaitkov 2026
 category:      System
 build-type:    Simple
 bug-reports:   https://github.com/yaitskov/dollar1/issues
-extra-source-files:
-  test/style.css
 extra-doc-files:
   changelog.md
 tested-with:
-  GHC == 9.12.2
+  GHC == 9.14.1
 
 source-repository head
   type:
