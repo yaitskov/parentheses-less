@@ -53,10 +53,6 @@ go :: (Show a, Eq a) => a -> a -> Maybe Case
 go = cmp
 infixl 0 `go`
 
-nn :: Monad m => m a -> m b -> m b
-nn = (>>)
-infixl 2 `nn`
-
 tests :: [Maybe Case]
 tests =
   [ pure $ 3 + 2 `cmp` Just 5 -- built-in dollar
