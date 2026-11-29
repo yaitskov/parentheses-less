@@ -33,7 +33,7 @@ description:
     >   , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12 
     >   ]
     
-    === Unicode comma like operator
+    === Unicode comma-like operator
     #unicode-comma-like-operator#
     
     Percent is easy to type, but it mixes with arithmetic expressions it is

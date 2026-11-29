@@ -21,7 +21,19 @@ import Prelude (($))
 -- True
 (%) :: (a -> b) -> a -> b
 (%) = ($)
-infixl 1 %
+infixl 0 %
+
+(%%) :: (a -> b) -> a -> b
+(%%) = ($)
+infixl 1 %%
+
+(%%%) :: (a -> b) -> a -> b
+(%%%) = ($)
+infixl 2 %%%
+
+(%%%%) :: (a -> b) -> a -> b
+(%%%%) = ($)
+infixl 3 %%%%
 
 -- | Unicode comma-like symbol alternative to `(%)`.
 --

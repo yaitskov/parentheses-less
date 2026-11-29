@@ -33,7 +33,7 @@ tests =
   ]
 ```
 
-### Unicode comma like operator
+### Unicode comma-like operator
 
 Percent is easy to type, but it mixes with arithmetic expressions it
 is coined to separate. A Unicode comma-like symbol, such as cedilla,
