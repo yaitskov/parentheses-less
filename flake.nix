@@ -36,8 +36,12 @@
               ghcid
               cabal-install
               pandoc
+              glibcLocales
               (import uphack { inherit pkgs; })
             ]);
+
+            LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+
             inputsFrom = map (__getAttr "env") (__attrValues self.packages.${system});
             shellHook = ''
               export PS1='N$ '
