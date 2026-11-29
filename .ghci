@@ -1,0 +1,3 @@
+:set -XUnicodeSyntax
+:set -Wno-type-defaults
+:set -Wno-name-shadowing
