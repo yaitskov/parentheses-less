@@ -1,5 +1,6 @@
 module ParenthesesLess where
 
+import Control.Monad ( Monad((>>=), (>>)) ) 
 import Prelude (($))
 
 -- | Left-associative application with precedence 1, equivalent to `Prelude.$`.
@@ -40,4 +41,33 @@ infixl 1 %
 -- True
 (¸) :: (a -> b) -> a -> b
 (¸) = ($)
-infixl 1 ¸
+infixl 0 ¸
+
+(¸¸) :: (a -> b) -> a -> b
+(¸¸) = ($)
+infixl 1 ¸¸
+
+(¸¸¸) :: (a -> b) -> a -> b
+(¸¸¸) = ($)
+infixl 2 ¸¸¸
+
+(¸¸¸¸) :: (a -> b) -> a -> b
+(¸¸¸¸) = ($)
+infixl 3 ¸¸¸¸
+
+(>>>) :: Monad m => m a -> m b -> m b
+(>>>) = (>>)
+infixl 2 >>>
+
+(>>>=) :: Monad m => m a -> (a -> m b) -> m b
+(>>>=) = (>>=)
+infixl 2 >>>=
+
+(>>>>) :: Monad m => m a -> m b -> m b
+(>>>>) = (>>)
+infixl 3 >>>>
+
+(>>>>=) :: Monad m => m a -> (a -> m b) -> m b
+(>>>>=) = (>>=)
+infixl 3 >>>>=
+  

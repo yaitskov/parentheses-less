@@ -50,4 +50,5 @@ test-suite test
   ghc-options: -Wall -Wno-missing-signatures -rtsopts -threaded -main-is Driver
   build-depends:
     , parentheses-less
+    , transformers
     , mtl
