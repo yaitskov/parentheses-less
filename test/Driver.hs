@@ -57,7 +57,15 @@ tests =
   , runReader $$ (+4) <$> ask $ 1 + 2 `cmp` 7
   , s3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 10
   , s4 $$$$ 11 `mod` 3 $$$ 8 `div` 3 $$ 2 * 2 $ 2 + 2 `cmp` 12
-  -- dollar left
+  -- cedilla
+  , pure ¸ 3 + 2 `go` Just 5
+  , runReader ¸ pure 3 ¸ 0 `go` 3
+  , runReader ¸ ask ¸ 1 + 2 `go` 3
+  , runReader ¸ (+4) <$> ask ¸ 1 + 2 `go` 7
+  , s3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 10
+  , s3 ¸ 8 `div` 3 + 1 ¸ 2 * 2 ¸ 2 + 2 `go` 11
+  , s4 ¸ 11 `mod` 3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 12
+  --
   , pure % 3 + 2 `go` Just 5
   , runReader % pure 3 % 0 `go` 3
   , runReader % ask % 1 + 2 `go` 3
@@ -65,6 +73,7 @@ tests =
   , s3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 10
   , s3 % 8 `div` 3 + 1 % 2 * 2 % 2 + 2 `go` 11
   , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12
+
   -- parentheses
   , pure (3 + 2) `go` Just 5
   , runReader (pure 3) 0 `go` 3

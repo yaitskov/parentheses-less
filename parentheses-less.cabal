@@ -33,6 +33,24 @@ description:
     >   , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12
     >   ]
     
+    === Unicode comma like operator
+    #unicode-comma-like-operator#
+    
+    Percent is easy to type, but it mixes with arithmetic expressions it is
+    coined to separate. A Unicode comma-like symbol, such as cedilla, offers
+    better visual perception.
+    
+    > import ParenthesesLess
+    >
+    > go = (==)
+    > infixl 1 go
+    >
+    > tests =
+    >   [ s3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 10
+    >   , s3 ¸ 8 `div` 3 + 1 ¸ 2 * 2 ¸ 2 + 2 `go` 11
+    >   , s4 ¸ 11 `mod` 3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 12
+    >   ]
+    
     == Development environment
     #development-environment#
     
