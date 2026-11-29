@@ -30,12 +30,7 @@ description:
     > tests =
     >   [ s3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 10
     >   , s3 % 8 `div` 3 + 1 % 2 * 2 % 2 + 2 `go` 11
-    >   , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12
-    >   
-    >   , runExcept ¸ when ¸¸ 3 < 4 ¸¸ throwE () `go` Left ()
-    >   , runExcept ¸ when ¸¸ 3 > 4 ¸¸ throwE () `go` Right ()
-    >   , runWriter ¸ tell [True] >> tell [False] `go` ((), [True, False])
-    >   , runReader ¸ runWriterT ¸¸ tell [True] >>> lift ask ¸ 3 `go` (3, [True])
+    >   , s4 % 11 `mod` 3 % 8 `div` 3 % 2 * 2 % 2 + 2 `go` 12 
     >   ]
     
     === Unicode comma like operator
@@ -54,6 +49,12 @@ description:
     >   [ s3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 10
     >   , s3 ¸ 8 `div` 3 + 1 ¸ 2 * 2 ¸ 2 + 2 `go` 11
     >   , s4 ¸ 11 `mod` 3 ¸ 8 `div` 3 ¸ 2 * 2 ¸ 2 + 2 `go` 12
+    >   
+    >   , runExcept ¸ when ¸¸ 3 < 4 ¸¸ throwE () `go` Left ()
+    >   , runExcept ¸ when ¸¸ 3 > 4 ¸¸ throwE () `go` Right ()
+    >   , runWriter ¸ tell [True] >> tell [False] `go` ((), [True, False])
+    >   , runReader ¸ runWriterT ¸¸ tell [True] >>> lift ask ¸ 3 `go` (3, [True])
+    >   
     >   ]
     
     == Development environment
